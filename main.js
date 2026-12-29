@@ -41,6 +41,7 @@ async function analyzePhoto() {
             <div><strong>Fett:</strong> ${result.fett} g</div>
             <div><strong>Ballaststoffe:</strong> ${result.ballaststoffe} g</div>
             <div><strong>Zucker:</strong> ${result.zucker} g</div>
+            <div><strong>Trefferwahrscheinlichkeit:</strong> ${result.trefferwahrscheinlichkeit} %</div>
         `;
         
         currentStatus.textContent = '✅ Analyse abgeschlossen!';
