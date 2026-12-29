@@ -56,7 +56,7 @@ async function callOpenAiVision(prompt, imageUrl) {
             "Content-Type": "application/json"
         },
         body: JSON.stringify({
-            model:  "qwen/qwen3.8-27b",
+            model:  "meta-llama/llama-4-scout-17b-16e-instruct",
             response_format: { type: "json_object" },
             max_tokens: 1000, 
             messages: [
