@@ -1,1 +1,1 @@
-localStorage.getItem("entries");
+localStorage.getItem("entry");
