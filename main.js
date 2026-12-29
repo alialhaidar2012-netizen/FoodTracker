@@ -23,7 +23,8 @@ async function analyzePhoto() {
                 "kohlenhydrate": 0,
                 "zucker": 0,
                 "protein": 0,
-                "ballaststoffe": 0
+                "ballaststoffe": 0,
+                "trefferwahrscheinlichkeit": 0
             }   
         `;
         
