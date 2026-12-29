@@ -25,7 +25,8 @@ async function analyzePhoto() {
                 "kohlenhydrate": 0,
                 "zucker": 0,
                 "protein": 0,
-                "ballaststoffe": 0
+                "ballaststoffe": 0,
+                "trefferwahrscheinlichkeit": 0
             }   
         `;
         
@@ -36,16 +37,19 @@ async function analyzePhoto() {
             <img src="${imageUrl}" style="max-width: 300px; border-radius: 10px;">
             <h2>📊 Nährwerte</h2>
             <div><strong>Gericht:</strong> ${result.name}</div>
-            <div><strong>Kalorien:</strong> ${result.kalorien} kcal</div>
+            <div id="calories"><strong>Kalorien:</strong> ${result.kalorien} kcal</div>
             <div><strong>Protein:</strong> ${result.protein} g</div>
             <div><strong>Kohlenhydrate:</strong> ${result.kohlenhydrate} g</div>
             <div><strong>Fett:</strong> ${result.fett} g</div>
             <div><strong>Ballaststoffe:</strong> ${result.ballaststoffe} g</div>
             <div><strong>Zucker:</strong> ${result.zucker} g</div>
+            <div><strong>Trefferwahrscheinlichkeit:</strong> ${result.trefferwahrscheinlichkeit} %</div>
         `;
         
         currentStatus.textContent = '✅ Analyse abgeschlossen!';
-        save(currentMeal);
+
+        const currentCalories = document.getElementById("calories");
+        save(currentCalories);
     } catch (error) {
         console.error(error);
         document.getElementById('currentStatus').textContent = '❌ Fehler: ' + error.message;
