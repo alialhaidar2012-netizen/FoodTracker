@@ -49,7 +49,7 @@ async function analyzePhoto() {
         currentStatus.textContent = '✅ Analyse abgeschlossen!';
 
         const currentCalories = document.getElementById("calories");
-        save(currentCalories);
+        addCalories(currentCalories);
     } catch (error) {
         console.error(error);
         document.getElementById('currentStatus').textContent = '❌ Fehler: ' + error.message;
