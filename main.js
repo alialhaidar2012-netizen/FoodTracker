@@ -1,4 +1,4 @@
-import{save} from "./saveEntries.js";
+import{getEatenCaloriesOfToday} from "./countCalories.js";
 
 async function analyzePhoto() {
     const photoInput = document.getElementById('photoInput');
@@ -48,12 +48,12 @@ async function analyzePhoto() {
         
         currentStatus.textContent = '✅ Analyse abgeschlossen!';
 
-        addCalories({
+        getEatenCaloriesOfToday({
             calories: result.kalorien,
             protein: result.protein,
             carbohydrates: result.kohlenhydrate,
             sugar: result.zucker,
-            fat: result.fett
+            fat: result.fett,
             dietary-fibre: result.ballaststoffe
         });
     } catch (error) {
