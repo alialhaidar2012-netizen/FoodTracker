@@ -40,16 +40,22 @@ async function analyzePhoto() {
             <div id="calories"><strong>Kalorien:</strong> ${result.kalorien} kcal</div>
             <div><strong>Protein:</strong> ${result.protein} g</div>
             <div><strong>Kohlenhydrate:</strong> ${result.kohlenhydrate} g</div>
+            <div><strong>Zucker:</strong> ${result.zucker} g</div>
             <div><strong>Fett:</strong> ${result.fett} g</div>
             <div><strong>Ballaststoffe:</strong> ${result.ballaststoffe} g</div>
-            <div><strong>Zucker:</strong> ${result.zucker} g</div>
             <div><strong>Trefferwahrscheinlichkeit:</strong> ${result.trefferwahrscheinlichkeit} %</div>
         `;
         
         currentStatus.textContent = '✅ Analyse abgeschlossen!';
 
-        const currentCalories = document.getElementById("calories");
-        addCalories(currentCalories);
+        addCalories({
+            calories: result.kalorien,
+            protein: result.protein,
+            carbohydrates: result.kohlenhydrate,
+            sugar: result.zucker,
+            fat: result.fett
+            dietary-fibre: result.ballaststoffe
+        });
     } catch (error) {
         console.error(error);
         document.getElementById('currentStatus').textContent = '❌ Fehler: ' + error.message;
