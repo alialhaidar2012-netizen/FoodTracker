@@ -6,7 +6,7 @@ const button = document.getElementById("showCalculater")
 
 export let maxCalories = 0;
 
-export function calculateMaxCalories{
+export function calculateMaxCalories(){
   const nodeList = document.getElementById("div").querySelectorAll("input"); //nodeList is similar to a Array but you can't use e.g. .push or .find
   const selectedGender = nodeList.querySelector('input[name="geschlecht"]:checked')?.id;
   const age = nodeList[0]?.value;
