@@ -7,7 +7,7 @@ export function getEatenCaloriesOfToday(currentEntry){
   
   if(!data || lastSavedDay !== today){ //if you use FoodTracker the first time or you open it the first time today   
     localStorage.setItem("allCalories", "{
-      day: "JSON.stringify(today)",
+      day: JSON.stringify(today),
       calories: "0",
        protein: "0",
        carbohydrates: "0",
@@ -15,18 +15,38 @@ export function getEatenCaloriesOfToday(currentEntry){
        fat: "0",
        dietary_fibre: "0"
     }");
-    add(currentEntry);
+    addAndSave(currentEntry, today);
   }else{
-    add(currentEntry);
+    addAndSave(currentEntry, lastSavedDay);
   }
 }
-function add(currentEntry){
+function addAndSave(currentEntry, day){
+  const logger = document.getElementById("loggerOfAllCalories");
   let data = localStorage.getItem("allCalories");
 
-  let newCalories = Number(currentEntry.calories) + Number(data.calories);
+  let newCalories = Number(currentEntry.calories) + Number(data.calories); //add it to the old sum
   let newProtein = Number(currentEntry.protein) + Number(data.protein); 
   let newCarbohydrates = Number(currentEntry.carbohydrates) + Number(data.carbohydrates);
   let newSugar = Number(currentEntry.sugar) + Number(data.sugar);
   let newFat = Number(currentEntry.fat) + Number(data.fat);
   let newDietaryFibre = Number(currentEntry.dietary_fibre) + Number(data.dietary_fibre);
+
+  logger.innerHTML = ˋ                                 //show it to the user
+  Kalorien: ${newCalories} von maximal 2200 Kalorien täglich
+  Proteine: ${newProtein}
+  Kohlenhydrate: ${newCarbohydrates}
+  Zucker: ${newSugar}
+  Fett: ${newFat}
+  Ballaststoffe: ${newDietaryFibre}
+  ˋ;
+
+  localStorage.setItem("allCalories", "{
+    day: JSON.stringify(day),
+    calories: JSON.stringify(newCalories),
+    protein: JSON.stringify(newProtein),
+    carbohydrates: JSON.stringify(newCarbohydrates),
+    sugar: JSON.stringify(newSugar),
+    fat: JSON.stringify(newFat),
+    dietary_fibre: JSON.stringify(newDietaryFibre)
+  }");
 }
