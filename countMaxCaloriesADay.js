@@ -1,3 +1,5 @@
+import maxCalories from 'calculateMaxCalories.js';
+
 export function getEatenCaloriesOfToday(currentEntry){
   const today = toLocalDayKey(Date.now()); //e.g. 2026-12-30
   
@@ -32,7 +34,7 @@ function addAndSave(currentEntry, day){
   let newDietaryFibre = Number(currentEntry.dietary_fibre) + Number(data.dietary_fibre);
 
   logger.innerHTML = ˋ                                 //show it to the user
-  Kalorien: ${newCalories} von maximal 2200 Kalorien täglich
+  Kalorien: ${newCalories} von maximal ${maxCalories} Kalorien täglich
   Proteine: ${newProtein}
   Kohlenhydrate: ${newCarbohydrates}
   Zucker: ${newSugar}
