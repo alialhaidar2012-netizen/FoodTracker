@@ -11,7 +11,8 @@ const calculateBtn = document.getElementById("calculate");
 
 export let maxCalories = 0;
 const logger = document.getElementById("loggerOfAllCalories");
-const allCalories = localStorage.getItem("allCalories");
+//const raw = localStorage.getItem("allCalories");
+//const allCalories = JSON.parse(raw || "{}");
 
 export function calculateMaxCalories(){
   const calculator = document.getElementById("calculator");
@@ -26,11 +27,11 @@ export function calculateMaxCalories(){
     const basalMetabolism = 10*Number(weight)+6.25*Number(length)-5*Number(age)+5; //formula of Mifflin-St-Jeor
     maxCalories = isSportSelected !== null ? basalMetabolism*(Number(selectedPAL)+0.3) : basalMetabolism*Number(selectedPAL);
     localStorage.setItem("maxCalories", JSON.stringify(maxCalories));
-    logger.innerHTML = `Du hast von maximal ${maxCalories} bereits ${allCalories.calories} verzehrt`;
+    //logger.innerHTML = `Du hast von maximal ${maxCalories} bereits ${allCalories.calories} verzehrt`;
   }else if(selectedGender === "frau"){
     const basalMetabolism = 10*Number(weight)+6.25*Number(length)-5*Number(age)-161; 
     maxCalories = isSportSelected !== null ? basalMetabolism*(Number(selectedPAL)+0.3) : basalMetabolism*Number(selectedPAL);
     localStorage.setItem("maxCalories", JSON.stringify(maxCalories));
-    logger.innerHTML = `Du hast von maximal ${maxCalories} bereits ${allCalories.calories}`;
+    //logger.innerHTML = `Du hast von maximal ${maxCalories} bereits ${allCalories.calories}`;
   }
 }
