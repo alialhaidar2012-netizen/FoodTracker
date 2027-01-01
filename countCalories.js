@@ -1,16 +1,16 @@
 import {maxCalories} from './calculateMaxCalories.js';
 
 export function getDay(currentEntry){
-  const millisecond = new Date(timestamp);
-  const second = millisecond / 1000;
-  const minute = second/60;
-  const hour = minute/60;
-  const day = hour/60;
+  const milliseconds = new Date();
+  const year = milliseconds.getFullYear();
+  const month = milliseconds.getMonth()+1.padStart(2, "0"); //add one because it counts like a array thats why it starts with 0
+  const date = milliseconds.getDate().padStart(2, "0"); // padStart makes it get two letters  e.g. 1=> 01
 
-  getEatenCaloriesOfToday(currentEntry);
+  const fullDate = ˋ${year}-${month}-${date}ˋ; //e.g. 2027-01-01
+  getEatenCaloriesOfToday(currentEntry, fullDate);
 }
 
-function getEatenCaloriesOfToday(currentEntry){  
+function getEatenCaloriesOfToday(currentEntry, today){  
   const raw = localStorage.getItem("allCalories"); 
   const data = JSON.parse(raw || "{}");
   const lastSavedDay = data.day;
