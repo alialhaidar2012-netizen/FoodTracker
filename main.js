@@ -6,8 +6,6 @@ export async function analyzePhoto() {
     
     if (!file) return;
     
-
-    
     const currentStatus = document.getElementById('currentStatus');
     currentStatus.textContent = '⏳ Analysiere Foto...';
     
@@ -117,3 +115,8 @@ async function fileToImageURL(file) {
     
     return `data:${file.type};base64,${base64String}`;
 }
+
+const photoInput = document.getElementById("photoInput");
+photoInput.addEventListener('onchange', ()=>{
+    analyzePhoto();
+});
