@@ -1,14 +1,22 @@
-import maxCalories from 'calculateMaxCalories.js';
+import {maxCalories} from './calculateMaxCalories.js';
 
-export function getEatenCaloriesOfToday(currentEntry){
-  const today = toLocalDayKey(Date.now()); //e.g. 2026-12-30
-  
+export function getDay(currentEntry){
+  const millisecond = new Date(timestamp);
+  const second = millisecond / 1000;
+  const minute = second/60;
+  const hour = minute/60;
+  const day = hour/60;
+
+  getEatenCaloriesOfToday(currentEntry);
+}
+
+function getEatenCaloriesOfToday(currentEntry){  
   const raw = localStorage.getItem("allCalories"); 
   const data = JSON.parse(raw || "{}");
   const lastSavedDay = data.day;
   
   if(!data || lastSavedDay !== today){ //if you use FoodTracker the first time or you open it the first time today   
-    localStorage.setItem("allCalories", "{
+    localStorage.setItem("allCalories", JSON.stringify({
       day: JSON.stringify(today),
       calories: "0",
        protein: "0",
@@ -16,7 +24,7 @@ export function getEatenCaloriesOfToday(currentEntry){
        sugar: "0",
        fat: "0",
        dietary_fibre: "0"
-    }");
+    }));
     addAndSave(currentEntry, today);
   }else{
     addAndSave(currentEntry, lastSavedDay);
@@ -42,7 +50,7 @@ function addAndSave(currentEntry, day){
   Ballaststoffe: ${newDietaryFibre}
   ˋ;
 
-  localStorage.setItem("allCalories", "{
+  localStorage.setItem("allCalories", JSON.stringify({
     day: JSON.stringify(day),
     calories: JSON.stringify(newCalories),
     protein: JSON.stringify(newProtein),
@@ -50,5 +58,5 @@ function addAndSave(currentEntry, day){
     sugar: JSON.stringify(newSugar),
     fat: JSON.stringify(newFat),
     dietary_fibre: JSON.stringify(newDietaryFibre)
-  }");
+  }));
 }
