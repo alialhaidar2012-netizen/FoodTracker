@@ -1,6 +1,6 @@
 import{getDay} from "./countCalories.js";
 
-async function analyzePhoto() {
+export async function analyzePhoto() {
     const photoInput = document.getElementById('photoInput');
     const file = photoInput.files[0];
     
@@ -117,4 +117,3 @@ async function fileToImageURL(file) {
     
     return `data:${file.type};base64,${base64String}`;
 }
-window.analyzePhoto= analyzePhoto;
