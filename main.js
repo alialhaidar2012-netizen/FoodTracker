@@ -5,7 +5,7 @@ export function setUpLogger(){
     const maxCalories = localStorage.getItem("maxCalories");
     const raw= localStorage.getItem("allCalories");
     const data = JSON.parse(raw||"{}");
-    const allCalories = Number(data.calories) ||
+    const allCalories = Number(data.calories) || 0;
     logger.innerHTML = `
        Du hast von maximal ${maxCalories} bereits ${allCalories} Kalorien
     `;
