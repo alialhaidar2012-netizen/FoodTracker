@@ -7,7 +7,7 @@ export function setUpLogger(){
     const data = JSON.parse(raw||"{}");
     const allCalories = Number(data.calories) || 0;
     logger.innerHTML = `
-       Du hast von maximal ${maxCalories} bereits ${allCalories} Kalorien
+       Du hast von maximal ${maxCalories} Kalorien bereits ${allCalories} Kalorien konsumiert
     `;
 }
 setUpLogger();
