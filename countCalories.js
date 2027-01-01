@@ -17,7 +17,7 @@ function getEatenCaloriesOfToday(currentEntry, today){
   
   if(!data || lastSavedDay !== today){ //if you use FoodTracker the first time or you open it the first time today   
     localStorage.setItem("allCalories", JSON.stringify({
-      day: JSON.stringify(today),
+      day: today,
       calories: "0",
        protein: "0",
        carbohydrates: "0",
