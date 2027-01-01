@@ -33,5 +33,7 @@ export function calculateMaxCalories(){
     maxCalories = isSportSelected !== null ? basalMetabolism*(Number(selectedPAL)+0.3) : basalMetabolism*Number(selectedPAL);
     localStorage.setItem("maxCalories", JSON.stringify(maxCalories));
     setUpLogger();
+  }else if(!calculator || selectedGender || age || weight || length || selectedPAL){
+    alert("Bitte alle nötigen Felder ausfüllen");
   }
 }
