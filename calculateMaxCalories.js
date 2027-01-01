@@ -3,10 +3,12 @@ const button = document.getElementById("showCalculator");
     const calculator = document.getElementById("calculator");
     calculator.classList.toggle("unactive"); //change the class so that it is seen, because in CSS("display: block") 
   });
+
 const calculateBtn = document.getElementById("calculate");
   calculateBtn.addEventListener("click", ()=>{
     calculateMaxCalories();
   });
+
 export let maxCalories = 0;
 
 export function calculateMaxCalories(){
