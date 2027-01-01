@@ -54,7 +54,7 @@ async function analyzePhoto() {
             carbohydrates: result.kohlenhydrate,
             sugar: result.zucker,
             fat: result.fett,
-            dietary-fibre: result.ballaststoffe
+            dietary_fibre: result.ballaststoffe
         });
     } catch (error) {
         console.error(error);
