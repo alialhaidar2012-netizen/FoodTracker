@@ -20,10 +20,10 @@ export function calculateMaxCalories(){
   
   if(selectedGender === "mann"){
     const basalMetabolism = 10*Number(weight)+6.25*Number(length)-5*Number(age)+5; //formula of Mifflin-St-Jeor
-    maxCalories = isSportSelected !== null ? basalMetabolism*(Number(selectedPAL)+0,3) : basalMetabolism*Number(selectedPAL);
+    maxCalories = isSportSelected !== null ? basalMetabolism*(Number(selectedPAL)+0.3) : basalMetabolism*Number(selectedPAL);
   }else if(selectedGender === "frau"){
     const basalMetabolism = 10*Number(weight)+6.25*Number(length)-5*Number(age)-161; 
-    maxCalories = isSportSelected !== null ? basalMetabolism*(Number(selectedPAL)+0,3) : basalMetabolism*Number(selectedPAL);
+    maxCalories = isSportSelected !== null ? basalMetabolism*(Number(selectedPAL)+0.3) : basalMetabolism*Number(selectedPAL);
   }
   
 }
