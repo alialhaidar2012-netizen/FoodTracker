@@ -117,6 +117,6 @@ async function fileToImageURL(file) {
 }
 
 const photoInput = document.getElementById("photoInput");
-photoInput.addEventListener('onchange', ()=>{
+photoInput.addEventListener('change', ()=>{
     analyzePhoto();
 });
