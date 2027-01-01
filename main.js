@@ -1,4 +1,4 @@
-import{getEatenCaloriesOfToday} from "./countCalories.js";
+import{getDay} from "./countCalories.js";
 
 async function analyzePhoto() {
     const photoInput = document.getElementById('photoInput');
@@ -48,7 +48,7 @@ async function analyzePhoto() {
         
         currentStatus.textContent = '✅ Analyse abgeschlossen!';
 
-        getEatenCaloriesOfToday({
+        getDay({
             calories: result.kalorien,
             protein: result.protein,
             carbohydrates: result.kohlenhydrate,
