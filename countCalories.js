@@ -34,21 +34,12 @@ function addAndSave(currentEntry, day){
   const logger = document.getElementById("loggerOfAllCalories");
   let data = JSON.parse(localStorage.getItem("allCalories") || "{}");
 
-  let newCalories = Number(currentEntry.calories) + Number(data.calories); //add it to the old sum
-  let newProtein = Number(currentEntry.protein) + Number(data.protein); 
-  let newCarbohydrates = Number(currentEntry.carbohydrates) + Number(data.carbohydrates);
-  let newSugar = Number(currentEntry.sugar) + Number(data.sugar);
-  let newFat = Number(currentEntry.fat) + Number(data.fat);
-  let newDietaryFibre = Number(currentEntry.dietary_fibre) + Number(data.dietary_fibre);
-
-  logger.innerHTML = `                                
-  Kalorien: ${newCalories} von maximal ${maxCalories} Kalorien täglich
-  Proteine: ${newProtein}
-  Kohlenhydrate: ${newCarbohydrates}
-  Zucker: ${newSugar}
-  Fett: ${newFat}
-  Ballaststoffe: ${newDietaryFibre}
-  `;
+  let newCalories = Number(currentEntry.calories) + Number(data.calories) +'g'; //add it to the old sum
+  let newProtein = Number(currentEntry.protein) + Number(data.protein) +'g'; 
+  let newCarbohydrates = Number(currentEntry.carbohydrates) + Number(data.carbohydrates) +'g';
+  let newSugar = Number(currentEntry.sugar) + Number(data.sugar) +'g';
+  let newFat = Number(currentEntry.fat) + Number(data.fat) +'g';
+  let newDietaryFibre = Number(currentEntry.dietary_fibre) + Number(data.dietary_fibre) +'g'; 
 
   localStorage.setItem("allCalories", JSON.stringify({
     day: day,
@@ -59,4 +50,17 @@ function addAndSave(currentEntry, day){
     fat: newFat,
     dietary_fibre: newDietaryFibre
   }));
+
+  logTheCalories(newCalories, newProtein, newCarbohydrates, newSugar, newFat, newDietaryFibre);
+}
+
+function logTheCalories(newCalories, newProtein, newCarbohydrates, newSugar, newFat, newDietaryFibre){
+logger.innerHTML = `                                
+  Kalorien: ${newCalories} von maximal ${maxCalories} Kalorien täglich
+  Proteine: ${newProtein}
+  Kohlenhydrate: ${newCarbohydrates}
+  Zucker: ${newSugar}
+  Fett: ${newFat}
+  Ballaststoffe: ${newDietaryFibre}
+  `;
 }
