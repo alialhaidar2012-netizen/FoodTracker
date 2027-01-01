@@ -32,7 +32,7 @@ function getEatenCaloriesOfToday(currentEntry, today){
 }
 function addAndSave(currentEntry, day){
   const logger = document.getElementById("loggerOfAllCalories");
-  let data = localStorage.getItem("allCalories");
+  let data = JSON.parse(localStorage.getItem("allCalories") || "{}");
 
   let newCalories = Number(currentEntry.calories) + Number(data.calories); //add it to the old sum
   let newProtein = Number(currentEntry.protein) + Number(data.protein); 
@@ -51,12 +51,12 @@ function addAndSave(currentEntry, day){
   ˋ;
 
   localStorage.setItem("allCalories", JSON.stringify({
-    day: JSON.stringify(day),
-    calories: JSON.stringify(newCalories),
-    protein: JSON.stringify(newProtein),
-    carbohydrates: JSON.stringify(newCarbohydrates),
-    sugar: JSON.stringify(newSugar),
-    fat: JSON.stringify(newFat),
-    dietary_fibre: JSON.stringify(newDietaryFibre)
+    day: day,
+    calories: newCalories,
+    protein: newProtein,
+    carbohydrates: newCarbohydrates,
+    sugar: newSugar,
+    fat: newFat,
+    dietary_fibre: newDietaryFibre
   }));
 }
