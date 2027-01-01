@@ -10,6 +10,7 @@ const calculateBtn = document.getElementById("calculate");
   });
 
 export let maxCalories = 0;
+const logger = document.getElementById("loggerOfAllCalories");
 
 export function calculateMaxCalories(){
   const calculator = document.getElementById("calculator");
