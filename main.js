@@ -1,11 +1,12 @@
 import{getDay} from "./countCalories.js";
 
 function setUpLogger(){
-    const logger = document.getElementById("");
+    const logger = document.getElementById("loggerOfAllCalories");
     const maxCalories = localStorage.getItem("maxCalories");
+    const eatenCalories= localStorage.getItem("allCalories");
 
     logger.innerHTML = `
-       Du hast von maximal ${maxCalories}
+       Du hast von maximal ${maxCalories} bereits ${allCalories}
     `;
 }
 
