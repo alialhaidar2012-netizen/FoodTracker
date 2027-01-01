@@ -3,8 +3,8 @@ import {maxCalories} from './calculateMaxCalories.js';
 export function getDay(currentEntry){
   const milliseconds = new Date();
   const year = milliseconds.getFullYear();
-  const month = milliseconds.getMonth()+1.padStart(2, "0"); //add one because it counts like a array thats why it starts with 0
-  const date = milliseconds.getDate().padStart(2, "0"); // padStart makes it get two letters  e.g. 1=> 01
+  const month = String(milliseconds.getMonth()+1).padStart(2, "0"); //add one because it counts like a array thats why it starts with 0
+  const date = String(milliseconds.getDate()).padStart(2, "0"); // padStart makes it get two letters  e.g. 1=> 01
 
   const fullDate = ˋ${year}-${month}-${date}ˋ; //e.g. 2027-01-01
   getEatenCaloriesOfToday(currentEntry, fullDate);
