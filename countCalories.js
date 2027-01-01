@@ -41,14 +41,14 @@ function addAndSave(currentEntry, day){
   let newFat = Number(currentEntry.fat) + Number(data.fat);
   let newDietaryFibre = Number(currentEntry.dietary_fibre) + Number(data.dietary_fibre);
 
-  logger.innerHTML = ˋ                                 
+  logger.innerHTML = `                                
   Kalorien: ${newCalories} von maximal ${maxCalories} Kalorien täglich
   Proteine: ${newProtein}
   Kohlenhydrate: ${newCarbohydrates}
   Zucker: ${newSugar}
   Fett: ${newFat}
   Ballaststoffe: ${newDietaryFibre}
-  ˋ;
+  `;
 
   localStorage.setItem("allCalories", JSON.stringify({
     day: day,
