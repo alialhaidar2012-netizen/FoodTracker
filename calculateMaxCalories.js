@@ -26,11 +26,11 @@ export function calculateMaxCalories(){
     const basalMetabolism = 10*Number(weight)+6.25*Number(length)-5*Number(age)+5; //formula of Mifflin-St-Jeor
     maxCalories = isSportSelected !== null ? basalMetabolism*(Number(selectedPAL)+0.3) : basalMetabolism*Number(selectedPAL);
     localStorage.setItem("maxCalories", JSON.stringify(maxCalories));
-    logger.innerHTML = `Du hast von maximal ${maxCalories} bereits ${allCalories} verzehrt`;
+    logger.innerHTML = `Du hast von maximal ${maxCalories} bereits ${allCalories.calories} verzehrt`;
   }else if(selectedGender === "frau"){
     const basalMetabolism = 10*Number(weight)+6.25*Number(length)-5*Number(age)-161; 
     maxCalories = isSportSelected !== null ? basalMetabolism*(Number(selectedPAL)+0.3) : basalMetabolism*Number(selectedPAL);
     localStorage.setItem("maxCalories", JSON.stringify(maxCalories));
-    logger.innerHTML = `Du hast von maximal ${maxCalories} bereits ${allCalories}`;
+    logger.innerHTML = `Du hast von maximal ${maxCalories} bereits ${allCalories.calories}`;
   }
 }
