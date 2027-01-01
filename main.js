@@ -1,5 +1,14 @@
 import{getDay} from "./countCalories.js";
 
+function setUpLogger(){
+    const logger = document.getElementById("");
+    const maxCalories = localStorage.getItem("maxCalories");
+
+    logger.innerHTML = `
+       Du hast von maximal ${maxCalories}
+    `;
+}
+
 export async function analyzePhoto() {
     const photoInput = document.getElementById('photoInput');
     const file = photoInput.files[0];
