@@ -9,6 +9,7 @@ function setUpLogger(){
        Du hast von maximal ${maxCalories} bereits ${allCalories}
     `;
 }
+setUpLogger();
 
 export async function analyzePhoto() {
     const photoInput = document.getElementById('photoInput');
