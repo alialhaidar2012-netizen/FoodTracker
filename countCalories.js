@@ -41,7 +41,7 @@ function addAndSave(currentEntry, day){
   let newFat = Number(currentEntry.fat) + Number(data.fat);
   let newDietaryFibre = Number(currentEntry.dietary_fibre) + Number(data.dietary_fibre);
 
-  logger.innerHTML = ˋ                                 //show it to the user
+  logger.innerHTML = ˋ                                 
   Kalorien: ${newCalories} von maximal ${maxCalories} Kalorien täglich
   Proteine: ${newProtein}
   Kohlenhydrate: ${newCarbohydrates}
