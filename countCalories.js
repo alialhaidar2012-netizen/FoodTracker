@@ -31,7 +31,6 @@ function getEatenCaloriesOfToday(currentEntry, today){
   }
 }
 function addAndSave(currentEntry, day){
-  const logger = document.getElementById("loggerOfAllCalories");
   let data = JSON.parse(localStorage.getItem("allCalories") || "{}");
 
   let newCalories = Number(currentEntry.calories) + Number(data.calories); //add it to the old sum
@@ -55,6 +54,7 @@ function addAndSave(currentEntry, day){
 }
 
 function logTheCalories(newCalories, newProtein, newCarbohydrates, newSugar, newFat, newDietaryFibre){
+const logger = document.getElementById("loggerOfAllCalories");
 logger.innerHTML = `                                
   Kalorien: ${newCalories} von maximal ${maxCalories} Kalorien täglich
   Proteine: ${newProtein}g
