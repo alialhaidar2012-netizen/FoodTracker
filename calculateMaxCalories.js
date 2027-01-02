@@ -11,7 +11,7 @@ const calculateBtn = document.getElementById("calculate");
     calculateMaxCalories();
   });
 
-export let maxCalories = 0;
+export let maxCalories = Number(localStorage.getItem("maxCalories")) ||0;
 const logger = document.getElementById("loggerOfAllCalories");
 
 export function calculateMaxCalories(){
@@ -33,7 +33,7 @@ export function calculateMaxCalories(){
     maxCalories = isSportSelected !== null ? basalMetabolism*(Number(selectedPAL)+0.3) : basalMetabolism*Number(selectedPAL);
     localStorage.setItem("maxCalories", JSON.stringify(maxCalories));
     setUpLogger();
-  }else if(!calculator || selectedGender || age || weight || length || selectedPAL){
+  }else if(!calculator || !selectedGender || !age || !weight || !length || !selectedPAL){
     alert("Bitte alle nötigen Felder ausfüllen");
   }
 }
